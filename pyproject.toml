@@ -1,0 +1,56 @@
+[project]
+name = "syllog"
+version = "0.1.0"
+description = "Neurosymbolic system-log verifier (SLM + Datalog)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "zolizoli", email = "zoltan.varju@crowintelligence.org" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "instructor>=1.15",
+    "kaggle>=1.6",
+    "openai>=2",
+    "pycozo[embedded]>=0.7.6,<0.8",
+    "pydantic>=2.13",
+    "rich>=13",
+    "typer>=0.25.1",
+]
+
+[project.scripts]
+syllog = "syllog.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules -ra"
+testpaths = ["tests", "src/syllog"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "ANN", "D"]
+ignore = ["D203", "D213", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "ANN"]
+"src/syllog/_datalog.py" = ["E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.150",
+    "networkx>=3.4",
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.15",
+    "ty>=0.0.35",
+]
